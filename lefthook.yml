@@ -11,6 +11,14 @@ pre-commit:
     format:
       glob: '*.{js,jsx,ts,tsx,vue,astro,mjs,cjs,json,md,css,yml,yaml}'
       run: pnpm exec prettier --check {staged_files}
+    # Documentation and backlog commits skip the tests; the full gate runs in pre-push and CI.
+    test-affected:
+      exclude:
+        - '*.md'
+        - 'docs/**'
+        - 'todo/**'
+        - 'TODO_HISTORY_INDEX.jsonl'
+      run: pnpm test:affected
 
 # The release tooling reads the commit type to pick the semver bump and to
 # build the changelog, so a mistyped subject is a silent release defect. This

@@ -8,8 +8,10 @@ allowBuilds:
   unrs-resolver: true
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@syntopica/quality-config@0.12.0 || 0.16.0'
-  - '@syntopica/prettier-config@0.3.0'
+  - '@syntopica/quality-config@0.12.0 || 0.16.0 || 0.17.0'
+  - '@syntopica/prettier-config@0.3.0 || 0.3.1'
+  - '@syntopica/tsconfig@0.3.2'
+  - '@syntopica/test-quality@0.5.0'
   - '@syntopica/eslint-config'
   - 'eslint-plugin-code-policy'
 overrides:
