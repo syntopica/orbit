@@ -15,6 +15,7 @@
     "type-check": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
+    "test:affected": "codeality-test affected",
     "dupes": "baseline-dupes .",
     "knip": "knip",
     "check:all": "pnpm type-check && pnpm lint && pnpm format:check && pnpm dupes",
