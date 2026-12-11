@@ -48,9 +48,13 @@ describe('phone navigation', () => {
     fireEvent.keyDown(first, {
       key: 'Escape',
     })
-    await waitFor(() => expect(more).toHaveFocus())
+    await waitFor(() => {
+      expect(more).toHaveFocus()
+    })
     fireEvent.click(more)
     fireEvent.click(screen.getByRole('button', { name: 'Close more screens' }))
-    await waitFor(() => expect(more).toHaveFocus())
+    await waitFor(() => {
+      expect(more).toHaveFocus()
+    })
   })
 })

@@ -52,9 +52,9 @@ describe('ActionButton', () => {
       true,
     )
     fireEvent.click(screen.getByRole('button', { name: 'Confirm run' }))
-    await waitFor(() =>
-      expect(screen.getByRole('link', { name: 'View run' })).toBeVisible(),
-    )
+    await waitFor(() => {
+      expect(screen.getByRole('link', { name: 'View run' })).toBeVisible()
+    })
     expect(request.mock.calls.some((call) => call[1]?.method === 'POST')).toBe(
       true,
     )
@@ -89,9 +89,9 @@ describe('ActionButton', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: 'Restart' }))
     fireEvent.click(screen.getByRole('button', { name: 'Confirm restart' }))
-    await waitFor(() =>
-      expect(screen.getByRole('alert')).toHaveTextContent('Action failed'),
-    )
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('Action failed')
+    })
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
     client.clear()
@@ -134,9 +134,9 @@ describe('ActionButton', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     fireEvent.change(input, { target: { value: 'token-value' } })
     fireEvent.click(screen.getByRole('button', { name: 'Confirm restart' }))
-    await waitFor(() =>
-      expect(screen.getByRole('link', { name: 'View run' })).toBeVisible(),
-    )
+    await waitFor(() => {
+      expect(screen.getByRole('link', { name: 'View run' })).toBeVisible()
+    })
     client.clear()
   })
 })

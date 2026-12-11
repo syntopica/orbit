@@ -4,7 +4,7 @@ import { isIdentifier } from '../../workerView/isIdentifier'
 import { isStateList } from './isStateList'
 
 export const workerJobListPath = (
-  query: Record<string, string>,
+  query: Record<string, string | undefined>,
 ): WorkerJobListPathOk | WorkerJobListPathError => {
   const params = new URLSearchParams()
   for (const name of ['queue', 'state', 'producer'] as const) {

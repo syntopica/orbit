@@ -6,7 +6,7 @@ export const readJsonBody = async (
   c: Context<OrbitEnv, string>,
 ): Promise<unknown> => {
   try {
-    return await c.req.json<unknown>()
+    return await c.req.json()
   } catch {
     return null
   }
