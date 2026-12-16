@@ -17,12 +17,12 @@
     "gate:run": "pnpm changes && pnpm -r --workspace-concurrency=1 run gate:pkg && pnpm format:check && pnpm secrets:check && pnpm e2e"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "@syntopica/prettier-config": "^0.3.1",
-    "lefthook": "^2.3.2",
+    "lefthook": "^2.3.3",
     "prettier": "^3.10.2",
     "prettier-plugin-css-order": "^2.2.0",
     "prettier-plugin-organize-imports": "^4.3.0",

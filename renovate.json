@@ -25,5 +25,6 @@
       "automerge": false
     }
   ],
-  "vulnerabilityAlerts": { "labels": ["security"] }
+  "vulnerabilityAlerts": { "labels": ["security"] },
+  "minimumReleaseAge": "3 days"
 }
