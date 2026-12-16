@@ -14,6 +14,7 @@
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "test:affected": "codeality-test affected",
+    "test:audit": "codeality-test check",
     "dupes": "baseline-dupes .",
     "knip": "knip",
     "check:all": "pnpm type-check && pnpm lint && pnpm format:check && pnpm dupes",
@@ -25,13 +26,13 @@
     "check:quality": "pnpm deps:graph && pnpm type-coverage",
     "check:security": "pnpm secrets:check && pnpm audit:check",
     "lint:fast": "oxlint --deny-warnings .",
-    "gate:pkg": "pnpm check:ci && pnpm check:quality && pnpm audit:check"
+    "gate:pkg": "pnpm check:ci && pnpm check:quality && pnpm audit:check && pnpm test:audit"
   },
   "devDependencies": {
     "@syntopica/eslint-config": "^0.10.2",
     "@syntopica/prettier-config": "^0.3.1",
     "@syntopica/quality-config": "^0.17.0",
-    "@syntopica/test-quality": "^0.7.0",
+    "@syntopica/test-quality": "^0.8.1",
     "@syntopica/tsconfig": "^0.3.2",
     "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
