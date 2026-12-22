@@ -1,0 +1,10 @@
+{
+  "hooks": [
+    {
+      "project": ".",
+      "subject": "pre-push:range",
+      "reason": "The pre-push secrets command scans only the unpushed commits. The full scan the finding sees is secrets:check inside the gate, kept on purpose: it took 1 s on 2026-12-22, a small part of the gate.",
+      "expires": "2027-12-31"
+    }
+  ]
+}
