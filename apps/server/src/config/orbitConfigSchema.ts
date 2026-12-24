@@ -52,6 +52,6 @@ export const orbitConfigSchema = z
   })
   .strict()
   .refine((config) => config.remotePort !== config.port, {
-    message: 'remotePort must differ from port',
+    error: 'remotePort must differ from port',
     path: ['remotePort'],
   })
