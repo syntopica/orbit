@@ -16,8 +16,7 @@ pre-commit:
       exclude:
         - '*.md'
         - 'docs/**'
-        - 'todo/**'
-        - 'TODO_HISTORY_INDEX.jsonl'
+        - '.tadu/**'
       run: pnpm test:affected
 
 # The release tooling reads the commit type to pick the semver bump and to

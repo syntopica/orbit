@@ -5,5 +5,4 @@ pnpm-lock.yaml
 docs/superpowers/
 .serena/
 # tadu writes its own layout.
-todo/
-TODO_HISTORY_INDEX.jsonl
+.tadu/
