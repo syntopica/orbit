@@ -7,6 +7,9 @@
   "type": "chore",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "service-check"
+  ],
   "notes": [
     "minutes; the Clips screen can stay on loading): every engine command logs",
     "`engine-run <engine> <subcommand> <ms> <outcome> concurrent=<n> load=<1-min> at=<ISO end time>`;",
@@ -47,6 +50,10 @@
     "one (the original commands are `gate:run` and `e2e:run`; CI and hosts without",
     "the wrapper run them directly). Remaining: compare the `timeout` rate before",
     "and after over a few days of `at=` stamps.",
-    "2026-11-24 audit: all code work landed and is verified in git (8ff6d0d per-engine timeout and 45 s budget, d4f3aea /api/clips last-good fallback, 7117952 restart record; package.json gate and e2e run through heavy-suite, which exists at ~/.local/bin/heavy-suite). Only the measurement is left: count engine-run timeout lines in the orbit log before vs after 2026-10-11 and close if the rate fell or host starvation is confirmed. Orbit log path not found cheaply, so not measured. Owner decision on pausing other sessions and containers is unrecorded."
+    "2026-11-24 audit: all code work landed and is verified in git (8ff6d0d per-engine timeout and 45 s budget, d4f3aea /api/clips last-good fallback, 7117952 restart record; package.json gate and e2e run through heavy-suite, which exists at ~/.local/bin/heavy-suite). Only the measurement is left: count engine-run timeout lines in the orbit log before vs after 2026-10-11 and close if the rate fell or host starvation is confirmed. Orbit log path not found cheaply, so not measured. Owner decision on pausing other sessions and containers is unrecorded.",
+    "2026-12-26: Referenced changes present in local history: `d4f3aea`, `8ff6d0d`. Next check from the existing record: compare the `timeout` rate before and after over a few days of `at=` stamps."
+  ],
+  "done_when": [
+    "Check the affected endpoint or job from the consumer side and record the observed response and time."
   ]
 }

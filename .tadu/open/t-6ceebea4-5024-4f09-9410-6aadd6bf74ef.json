@@ -5,13 +5,23 @@
   "state": "pending",
   "category": "general",
   "type": "bug",
-  "priority": "normal",
+  "priority": "high",
   "kind": "task",
+  "labels": [
+    "interface-check",
+    "tadu-format-2"
+  ],
   "created": "2026-12-26",
   "notes": [
-    "Every repository's tasks moved to .tadu/ on 2026-12-26, one JSON file per task. apps/server/src/pending/readTodoSource.ts and parseTodoItems.ts only read TODO.md, so the Pending screen shows no tasks from those repositories. Smallest next step: read them with 'tadu list --open --json --compact' instead of parsing files."
+    "Every repository's tasks moved to .tadu/ on 2026-12-26, one JSON file per task. apps/server/src/pending/readTodoSource.ts and parseTodoItems.ts only read TODO.md, so the Pending screen shows no tasks from those repositories. Smallest next step: read them with 'tadu list --open --json --compact' instead of parsing files.",
+    "2026-12-26: Referenced in this checkout: `apps/server/src/pending/readTodoSource.ts`, `apps/server/src/pending/parseTodoItems.ts`.",
+    "2026-12-26 integration review at 3b1a8bd. Both the dashboard (createPendingAdapter.ts:17–21) and detail (collectPendingSources.ts:16–22) call readTodoSource.ts:19–26. It opens a single file and parses Markdown. A directory cannot replace that file without an adapter. Keep existing Markdown sources readable.",
+    "Resolve a configured repository root per source. For Tadu 2 use the compact JSON lines from tadu list --open with explicit pagination. The local detail path runs outside the process pool (runLocalSource.ts:6–14). Bound any CLI fan-out and propagate cancellation. A page notice on stderr is normal. Report data failures separately from a successful empty backlog.",
+    "createTodoItem.ts:10 builds identity from source and line. Format 2 rows typically all start at line 1. Use source plus the full stable task key for item.id and keep ref as {file, line} for the individual JSON path. PendingSectionList.tsx:14 uses the id as its React key and PendingRef.tsx:10–38 routes a plain string to another screen."
   ],
   "done_when": [
-    "The Pending screen lists open tasks of a repository that only has .tadu/, covered by a test"
+    "The Pending screen lists open tasks of a repository that only has .tadu/, covered by a test",
+    "With two tasks at line 1 and a second result page, each task has a distinct stable row and copies its own file reference. A missing source is visible alongside healthy sources.",
+    "Map backlog and ready to open, in_progress to partial and blocked to blocked. Dashboard counts agree with the complete item set before the combined 2,000-row cap in mergePending.ts:22. Exclude closed and cancelled tasks."
   ]
 }
