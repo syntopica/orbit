@@ -5,7 +5,7 @@ import type { TodoSourceResult } from '../types/TodoSourceResult'
 export const summarizePending = (
   sources: readonly TodoSourceResult[],
   at: string,
-): Pick<SnapshotCore, 'health' | 'metrics' | 'pending'> => {
+): Pick<SnapshotCore, 'metrics' | 'pending'> => {
   const states = ['open', 'partial', 'blocked'] as const
   const counts = states.map((state) =>
     sources.reduce(
@@ -15,9 +15,6 @@ export const summarizePending = (
     ),
   )
   return {
-    health: sources.some(({ source }) => source.status !== 'ok')
-      ? { state: 'warn', reason: 'check_failed' }
-      : { state: 'ok', reason: null },
     metrics: states.map((state, index) => ({
       key: `pending.${state}`,
       value: counts[index] ?? 0,

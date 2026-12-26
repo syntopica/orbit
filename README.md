@@ -114,7 +114,10 @@ name to `allowedHosts` and your tailnet login to `allowedLogins` in
 `worker.url` and `capture.url` are origins: a path prefix is ignored, because
 requests are built as `/api/...` against the origin. `pending.todoFiles` is
 optional. Each entry has an identifier name and an absolute path; when absent,
-the Pending board has no TODO sources.
+the Pending board has no TODO sources. A path to a repository's `.tadu` folder
+is read as a tadu format 2 backlog; any other path is read as Markdown. While a
+source cannot be read, the Pending component is down and keeps its last good
+counts, and nothing is added to the history.
 
 `engines.<name>.timeoutMs` (default 10000, at most 60000) is the time each read
 of that engine gets before it is killed; a busy machine pushes `clips status`

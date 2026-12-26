@@ -1,5 +1,6 @@
 import { readTodoSource } from '../../pending/readTodoSource'
 import { summarizePending } from '../../pending/summarizePending'
+import { ProcessError } from '../../process/ProcessError'
 import type { Adapter } from '../../types/Adapter'
 import type { TodoFile } from '../../types/TodoFile'
 import { backlogHealth } from '../backlogHealth'
@@ -17,6 +18,9 @@ export const createPendingAdapter = (
     const sources = await Promise.all(
       files.map(async (file) => readTodoSource(file, signal)),
     )
+    // A partial total would reach the metric history as if tasks had closed.
+    if (sources.some(({ source }) => source.status !== 'ok'))
+      throw new ProcessError('check_failed')
     const at = new Date().toISOString()
     const summary = summarizePending(sources, at)
     const blocked =
@@ -25,7 +29,7 @@ export const createPendingAdapter = (
       component: 'pending',
       ...summary,
       health: backlogHealth(
-        summary.health,
+        { state: 'ok', reason: null },
         blockedLimit !== undefined && blocked > blockedLimit,
       ),
       events: [],

@@ -87,6 +87,9 @@ describe('PendingScreen', () => {
     expect(
       screen.getByRole('region', { name: 'Source issues' }),
     ).toHaveTextContent('Worker failures: unavailable')
+    expect(
+      screen.getByRole('button', { name: 'Worker failures unavailable' }),
+    ).toBeInTheDocument()
     fireEvent.click(screen.getByText(BLOCKED_TITLE))
     expect(screen.getByText('Private placeholder detail').tagName).toBe('PRE')
     expect(
