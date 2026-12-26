@@ -19,8 +19,6 @@ export default [
       'src/adapters/atrium/readStatusFile.ts',
       'src/pending/listTaduTaskFiles.ts',
       'src/pending/readCappedTodoFile.ts',
-      'src/pending/readTaduItems.ts',
-      'src/pending/readTaduTask.ts',
       'src/adapters/synthetic/createSyntheticAdapter.ts',
       'src/state/ensureStateDir.ts',
       'src/state/openDatabase.ts',

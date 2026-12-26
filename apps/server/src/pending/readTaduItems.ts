@@ -1,8 +1,8 @@
 import type { PendingView } from '@orbit/contract'
-import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { listTaduTaskFiles } from './listTaduTaskFiles'
+import { readTaduJson } from './readTaduJson'
 import { readTaduTask } from './readTaduTask'
 import { taduMarkerSchema } from './taduMarkerSchema'
 import { toTaduItem } from './toTaduItem'
@@ -14,11 +14,8 @@ export const readTaduItems = async (
   source: string,
   signal: AbortSignal,
 ): Promise<PendingView['items']> => {
-  const marker = await readFile(join(backlog, 'tadu.json'), {
-    encoding: 'utf8',
-    signal,
-  })
-  const { categories } = taduMarkerSchema.parse(JSON.parse(marker))
+  const marker = await readTaduJson(join(backlog, 'tadu.json'), signal)
+  const { categories } = taduMarkerSchema.parse(marker)
   const items: PendingView['items'][number][] = []
   for (const file of await listTaduTaskFiles(backlog)) {
     const task = await readTaduTask(file, signal)

@@ -65,6 +65,12 @@ describe('readTaduItems', () => {
       'an invalid task',
       backlog({ tadu: 2 }, [{ title: 'One', state: 'unknown' }]),
     ],
+    [
+      'a task over the size limit',
+      backlog({ tadu: 2 }, [
+        { title: 'One', state: 'pending', extra: 'x'.repeat(1_048_576) },
+      ]),
+    ],
   ])('is unreadable with %s', async (_, path) => {
     expect((await read(await path)).source).toMatchObject({
       status: 'unreadable',
