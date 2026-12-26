@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-6ceebea4-5024-4f09-9410-6aadd6bf74ef",
+  "title": "Read format 2 backlogs (.tadu/) in the Pending screen",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-26",
+  "notes": [
+    "Every repository's tasks moved to .tadu/ on 2026-12-26, one JSON file per task. apps/server/src/pending/readTodoSource.ts and parseTodoItems.ts only read TODO.md, so the Pending screen shows no tasks from those repositories. Smallest next step: read them with 'tadu list --open --json --compact' instead of parsing files."
+  ],
+  "done_when": [
+    "The Pending screen lists open tasks of a repository that only has .tadu/, covered by a test"
+  ]
+}
