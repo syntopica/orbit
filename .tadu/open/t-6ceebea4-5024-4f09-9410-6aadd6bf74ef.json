@@ -17,7 +17,8 @@
     "2026-12-26: Referenced in this checkout: `apps/server/src/pending/readTodoSource.ts`, `apps/server/src/pending/parseTodoItems.ts`.",
     "2026-12-26 integration review at 3b1a8bd. Both the dashboard (createPendingAdapter.ts:17–21) and detail (collectPendingSources.ts:16–22) call readTodoSource.ts:19–26. It opens a single file and parses Markdown. A directory cannot replace that file without an adapter. Keep existing Markdown sources readable.",
     "Resolve a configured repository root per source. For Tadu 2 use the compact JSON lines from tadu list --open with explicit pagination. The local detail path runs outside the process pool (runLocalSource.ts:6–14). Bound any CLI fan-out and propagate cancellation. A page notice on stderr is normal. Report data failures separately from a successful empty backlog.",
-    "createTodoItem.ts:10 builds identity from source and line. Format 2 rows typically all start at line 1. Use source plus the full stable task key for item.id and keep ref as {file, line} for the individual JSON path. PendingSectionList.tsx:14 uses the id as its React key and PendingRef.tsx:10–38 routes a plain string to another screen."
+    "createTodoItem.ts:10 builds identity from source and line. Format 2 rows typically all start at line 1. Use source plus the full stable task key for item.id and keep ref as {file, line} for the individual JSON path. PendingSectionList.tsx:14 uses the id as its React key and PendingRef.tsx:10–38 routes a plain string to another screen.",
+    "2026-12-26: read directly from .tadu/open/*.json, not through `tadu list`: no subprocess per refresh, the same per-source status as Markdown sources, and the whole set is read, so there is no second page."
   ],
   "done_when": [
     "The Pending screen lists open tasks of a repository that only has .tadu/, covered by a test",

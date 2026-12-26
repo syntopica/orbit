@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-78588466-ae8e-40c3-bf34-5c1996c2c50c",
+  "title": "Keep Pending history unchanged when a source cannot be read",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-26",
+  "notes": [
+    "An unreadable or missing source used to count as zero open tasks, and that partial total was stored in the history of the Pending feed."
+  ],
+  "done_when": [
+    "When any configured source is not ok, the adapter fails the check and stores no totals; a test covers it.",
+    "The Pending screen still lists the healthy sources and shows the status of the failed one."
+  ]
+}
