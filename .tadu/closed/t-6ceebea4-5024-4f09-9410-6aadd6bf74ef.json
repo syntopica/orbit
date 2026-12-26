@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-6ceebea4-5024-4f09-9410-6aadd6bf74ef",
   "title": "Read format 2 backlogs (.tadu/) in the Pending screen",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "high",
@@ -24,5 +24,10 @@
     "The Pending screen lists open tasks of a repository that only has .tadu/, covered by a test",
     "With two tasks at line 1 and a second result page, each task has a distinct stable row and copies its own file reference. A missing source is visible alongside healthy sources.",
     "Map backlog and ready to open, in_progress to partial and blocked to blocked. Dashboard counts agree with the complete item set before the combined 2,000-row cap in mergePending.ts:22. Exclude closed and cancelled tasks."
+  ],
+  "closed": "2026-12-26",
+  "result": "Read format 2 backlogs (.tadu/) in the Pending screen",
+  "evidence": [
+    "2026-12-26: commits 536e083 and fea8c0f on origin/main; the full pre-push gate passed, 62 end-to-end tests included. After the rebuild and restart on the MacBook, the stored totals (open 263, partial 561, blocked 181) equal the states in the 12 configured .tadu/ folders."
   ]
 }

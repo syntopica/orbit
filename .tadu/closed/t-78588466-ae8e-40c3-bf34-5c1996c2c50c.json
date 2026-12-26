@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-78588466-ae8e-40c3-bf34-5c1996c2c50c",
   "title": "Keep Pending history unchanged when a source cannot be read",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "high",
@@ -14,5 +14,10 @@
   "done_when": [
     "When any configured source is not ok, the adapter fails the check and stores no totals; a test covers it.",
     "The Pending screen still lists the healthy sources and shows the status of the failed one."
+  ],
+  "closed": "2026-12-26",
+  "result": "Keep Pending history unchanged when a source cannot be read",
+  "evidence": [
+    "2026-12-26: commits 536e083 and fea8c0f on origin/main; the full pre-push gate passed, 62 end-to-end tests included. After the rebuild and restart on the MacBook, the stored totals (open 263, partial 561, blocked 181) equal the states in the 12 configured .tadu/ folders."
   ]
 }
