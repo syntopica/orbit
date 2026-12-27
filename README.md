@@ -1,185 +1,178 @@
+<p align="center"><img src="https://raw.githubusercontent.com/syntopica/orbit/main/docs/images/hero.png" width="100%" alt="A white robot connects a tangle of status displays to one dashboard for a Syntopica instance"></p>
+
 # orbit
 
-A control panel for a Syntopica instance: what every component is doing, what
-failed, what is waiting for a human, and how the memory stack moves information
-from agent sessions back into agent sessions.
+**Monitor failed jobs, agent memory and pending work in one dashboard.**
 
-## Run it
+[![CI](https://github.com/syntopica/orbit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/syntopica/orbit/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/syntopica/orbit/blob/main/LICENSE)
+[![Node.js 26](https://img.shields.io/badge/Node.js-26-339933)](https://github.com/syntopica/orbit/blob/main/.github/workflows/ci.yml)
 
-```bash
-pnpm install && pnpm build
-export SYNTOPICA_DATA=/path/to/instance
-node apps/server/dist/orbit.mjs token create      # prints the admin token once
-node apps/server/dist/orbit.mjs doctor
-plist=$(mktemp) && node apps/server/dist/orbit.mjs serve --print-plist > "$plist" \
-  && mv "$plist" ~/Library/LaunchAgents/com.syntopica.orbit.plist
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.syntopica.orbit.plist
-```
+Orbit needs a [Syntopica](https://github.com/syntopica/syntopica) instance on
+macOS. Try the sample below if you do not have one yet.
 
-The plist sets `Umask` 63 (octal 077): launchd opens `orbit.log` before orbit
-runs, so the plist, not orbit's own `umask`, is what makes the log `0600`.
+Your agent cannot find a decision from yesterday. You check the nightly job's
+exit code in one window, the worker queue in another and the search index in a
+third.
 
-The plist also carries a `PATH`: the directory of the node that printed it, then
-the installing shell's `PATH` entries. launchd's default `PATH` finds neither
-`node` nor the brain toolchain, so without it `brain` and `clips` read `down`.
-Print the plist from a shell where those tools resolve, and re-print it after
-upgrading node. `orbit doctor` fails when the installed plist has no `PATH`.
+Orbit shows these checks together. Open **Memory** to see how sessions move from
+the archive to the search index. Select **Index** to see how many records are
+missing. Open **System** to check the nightly job's history and last exit code.
 
-Remote access goes through Tailscale Serve only; orbit itself never leaves
-loopback:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syntopica/orbit/main/docs/images/panel-dark.png">
+  <img src="https://raw.githubusercontent.com/syntopica/orbit/main/docs/images/panel-light.png" alt="Orbit with sample data. One scheduled job is failing, two Atrium records are missing from the index and one task is blocked.">
+</picture>
 
-```bash
-tailscale serve --bg --https=443 http://127.0.0.1:8791
-```
+<p align="center"><img src="https://raw.githubusercontent.com/syntopica/orbit/main/docs/images/how-it-works.png" width="100%" alt="Read each component's status, show it in one panel, act on it"></p>
 
-Set `"remotePort": 8791` in `orbit.json` for that: orbit then listens on both
-loopback ports, and only requests arriving on `port` (the machine itself) skip
-the admin-token step-up before a disruptive action. The listener is read from
-the socket, so a client cannot claim it. Without `remotePort`, point Serve at
-`port` and every session steps up; `orbit doctor` fails when Serve targets
-`port` while `remotePort` is set.
+## Install
 
-Serve forwards the client's `Host` header unchanged (measured in
-`docs/measurements/2026-10-03-tailscale-serve.md`), so add the machine's tailnet
-name to `allowedHosts` and your tailnet login to `allowedLogins` in
-`$SYNTOPICA_DATA/orbit/orbit.json`, then pair a phone with
-`node apps/server/dist/orbit.mjs pair` and scan the QR code.
-
-`orbit.json` example (placeholders):
-
-```json
-{
-  "port": 8790,
-  "remotePort": 8791,
-  "allowedHosts": ["machine.example.ts.net"],
-  "allowedLogins": ["you@example.com"],
-  "worker": {
-    "url": "http://127.0.0.1:8765",
-    "tokenFile": "/path/to/instance/worker/state/tokens/admin.token"
-  },
-  "atrium": { "statusDir": "/path/to/instance/atrium/status" },
-  "capture": {
-    "url": "https://capture.example",
-    "tokenFile": "/path/to/instance/capture.token"
-  },
-  "pending": {
-    "todoFiles": [{ "name": "project", "path": "/path/to/project/TODO.md" }]
-  },
-  "engines": {
-    "atrium": {
-      "command": "bin/atrium",
-      "subcommands": [
-        ["context", "--json", "--lane", "words", "--", "{query}"],
-        ["synthesis", "passes", "--json", "--limit", "20"],
-        ["synthesis", "recent", "--json", "--limit", "50", "--days", "14"],
-        ["synthesis", "show", "--json", "--job-key", "{jobKey}"]
-      ]
-    },
-    "brain": {
-      "command": "bin/brain",
-      "actions": {
-        "example": {
-          "args": ["example-action"],
-          "label": "Example action",
-          "timeoutS": 600
-        }
-      },
-      "subcommands": [
-        ["lint", "--json"],
-        ["doctor", "--json"]
-      ]
-    },
-    "clips": {
-      "command": "bin/clips",
-      "subcommands": [
-        ["status", "--json"],
-        ["doctor", "--json"]
-      ]
-    }
-  },
-  "launchd": {
-    "labels": [
-      {
-        "component": "worker",
-        "label": "com.example.worker.serve",
-        "role": "keepalive",
-        "actions": ["restart"],
-        "plist": "/Users/you/Library/LaunchAgents/com.example.worker.serve.plist"
-      }
-    ]
-  }
-}
-```
-
-`worker.url` and `capture.url` are origins: a path prefix is ignored, because
-requests are built as `/api/...` against the origin. `pending.todoFiles` is
-optional. Each entry has an identifier name and an absolute path; when absent,
-the Pending board has no TODO sources. A path to a repository's `.tadu` folder
-is read as a tadu format 2 backlog; any other path is read as Markdown. While a
-source cannot be read, the Pending component is down and keeps its last good
-counts, and nothing is added to the history.
-
-`engines.<name>.timeoutMs` (default 10000, at most 60000) is the time each read
-of that engine gets before it is killed; a busy machine pushes `clips status`
-and `brain lint` past 10 s, so give those engines 20000.
-
-`launchd.labels[].actions` allows `run` for scheduled jobs and `restart` for
-keepalive services. Omit it to offer no action. `engines.<name>.actions` maps a
-fixed action identifier to its argument list, button label and optional
-`timeoutS` (default 600, maximum 1800). Actions need confirmation in orbit.
-
-Each `engines.<name>.command` resolves against that engine's checkout,
-`engines.<name>.path` in the instance's `syntopica.config.json`. The Atrium
-context inspector runs exactly the `atrium` entry above: `--lane words` keeps a
-query within the polling budget, `--` keeps a query that starts with `-` a
-positional argument, and `{query}` is filled with the trimmed query (1 to 500
-characters, no control characters) as one argument. orbit passes no `--project`,
-so a query searches across projects. The Atrium doctor panel needs no engine
-entry: it reads `doctor.json`, which `atrium doctor --publish` writes into
-`atrium.statusDir`.
-
-The three `synthesis` entries feed the Atrium screen's synthesis activity:
-`passes` is read at the atrium cadence for the last pass and its exit code,
-`recent` when the screen opens (held five minutes), and `show` only when a
-record's title and summary are revealed, with `{jobKey}` filled by a 32-hex job
-key. Without them the screen says the pass log or the registry could not be
-read.
-
-## Update
+Use macOS, Node.js 26 and pnpm 12.28.0. In a fresh
+[checkout](https://github.com/syntopica/orbit) run these commands from the
+repository root. Skipping install scripts leaves your Git hooks alone.
 
 ```bash
-git pull && pnpm install && pnpm build
-launchctl kickstart -k gui/$(id -u)/com.syntopica.orbit
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
 ```
 
-Re-run `serve --print-plist` and replace the installed plist only when the
-template under `launchd/` changed; then `launchctl bootout` and `bootstrap` it
-again as below.
+## Try the sample instance
 
-## Uninstall
+Orbit's
+[Playwright setup](https://github.com/syntopica/orbit/blob/main/e2e/globalSetup.ts)
+starts the built server with fake engines, a mock worker, two task lists and
+simulated macOS jobs. Use a disposable checkout. The setup **deletes and
+recreates `e2e/.tmp`** on each run. You do not need to run the test suite or
+supply service credentials.
 
 ```bash
-launchctl bootout gui/$(id -u)/com.syntopica.orbit
-rm ~/Library/LaunchAgents/com.syntopica.orbit.plist
-tailscale serve --https=443 off   # only if this route serves nothing else
+(
+  cd apps/server || exit 1
+  umask 077
+  node --input-type=module <<'JS'
+import { createJiti } from 'jiti'
+const load = createJiti(import.meta.url)
+const setup = load('../../e2e/globalSetup.ts').default
+const { E2E } = load('../../e2e/support/paths.ts')
+const stop = await setup()
+console.log('Open', E2E.baseURL)
+console.log('Use the token in e2e/.tmp/token')
+await new Promise(resolve => process.once('SIGINT', resolve))
+await stop()
+JS
+)
 ```
 
-orbit's own state (sessions, history, log) lives in `$SYNTOPICA_DATA/orbit/`;
-remove it only when the instance no longer needs it.
+```text
+Open http://127.0.0.1:38790
+Use the token in e2e/.tmp/token
+```
 
-## Develop
+If you already use Orbit on this host, use a separate browser profile. Open the
+address in Chromium. Copy the file's contents into **Admin token** and choose
+**Sign in**. Wait for **Live**. In the example above, **Scheduled jobs** shows
+`1 failing` and **Atrium** shows `2 not indexed`. Open **Memory**, then
+**Index**, to see `2 records not indexed`.
+
+Press Ctrl+C in the terminal to stop the server and worker. The sample data and
+token stay in `e2e/.tmp` until the next run.
+
+## Use your own instance
+
+[Set the instance path and create an admin token](https://github.com/syntopica/orbit/blob/main/docs/operations.md#first-start).
+[Choose your sources](https://github.com/syntopica/orbit/blob/main/docs/configuration.md)
+in `$SYNTOPICA_DATA/orbit/orbit.json`. Review the engine commands first. The
+doctor check runs configured reads that need no input.
 
 ```bash
-pnpm install
-pnpm build && SYNTOPICA_DATA=/path/to/instance node apps/server/dist/orbit.mjs serve
-pnpm --filter @orbit/web dev      # http://localhost:5173, /api proxied to 127.0.0.1:8790
-pnpm gate                         # everything CI runs, including the Playwright suite
+node apps/server/dist/orbit.mjs doctor && node apps/server/dist/orbit.mjs serve
 ```
 
-The dev server rewrites `Origin` to the server's own origin, because the server
-accepts only its own origins.
+A test instance on a custom port printed these lines.
 
-orbit is an engine: this repository holds no instance data. Everything it shows
-is discovered at runtime from the instance under `SYNTOPICA_DATA`.
+```text
+...
+ok    admin token  present
+ok    port  38792 free
+warn  tailnet  no allowedHosts: local access only
+...
+orbit listening on http://127.0.0.1:38792
+```
 
-License: MIT.
+Sign in at the address Orbit prints. The default port is 8790.
+
+## What you get
+
+- **Live status.** Open a component from the home screen. If a check fails, you
+  can still see its last good readings and their age.
+- **A map of agent memory.** Check when the archive and index last changed. Try
+  a query in Atrium to see which notes and session excerpts an agent could
+  retrieve.
+- **A job history.** Filter Worker jobs by queue or state. Open a failed job to
+  see each attempt, its error and the model that ran it.
+- **One list of pending work.** Search tasks, failed Worker jobs, clips waiting
+  for review and Brain link errors. Filter by source or state.
+- **Actions you can confirm.** Retry or cancel a Worker job. If you enable the
+  controls in the configuration, you can also run a scheduled job or restart a
+  service.
+
+## Status and limits
+
+Orbit is in early development (0.1.0). Build it from source on macOS. The
+service controls use launchd. CI tests Chromium at desktop and phone widths on
+macOS only.
+
+One operator can use several devices. There is no settings editor. If you need
+separate roles, use a monitoring system with per-user access. For a task board
+alone, use [tadu](https://github.com/syntopica/tadu) directly.
+
+The map shows counts and times. It cannot trace one decision through every step.
+The session-stop hook says **Not measured**. Use job logs to investigate
+individual failures.
+
+## Privacy and safety
+
+Orbit reads the status files, task lists and service tokens you configure. It
+runs local engine commands. It stores session and token hashes, sign-in events
+and metric history in SQLite under `$SYNTOPICA_DATA/orbit/`. The browser
+remembers the last Brain page ID.
+
+The server listens on loopback. It sends authenticated requests to the Worker
+and Capture addresses you set. Engine commands can also contact other services.
+An authenticated browser can receive note text, session excerpts and job inputs
+and outputs. A retry can run real work again. Keep the panel private. For
+another device, use the
+[Tailscale Serve guide](https://github.com/syntopica/orbit/blob/main/docs/operations.md#remote-access).
+
+## Where it fits in Syntopica
+
+Orbit needs an instance and reads each component you connect at run time.
+[Atrium](https://github.com/syntopica/atrium) supplies index status and search
+results, [Brain](https://github.com/syntopica/brain) supplies linked notes and
+[Worker](https://github.com/syntopica/worker) supplies job details. Orbit can
+also read a [tadu](https://github.com/syntopica/tadu) backlog from disk.
+
+## Documentation
+
+| Guide                                                                                                                       | What it covers                                                     |
+| --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [Configuration](https://github.com/syntopica/orbit/blob/main/docs/configuration.md)                                         | Add sources, set time limits and choose which actions to allow     |
+| [Operations](https://github.com/syntopica/orbit/blob/main/docs/operations.md)                                               | Check an instance, run at login, pair a phone, update or uninstall |
+| [Development](https://github.com/syntopica/orbit/blob/main/docs/operations.md#development)                                  | Run the web app with the API server and check changes              |
+| [Tailscale Serve measurement](https://github.com/syntopica/orbit/blob/main/docs/measurements/2026-10-03-tailscale-serve.md) | Why the host name matters for remote access                        |
+
+## Contributing
+
+Start with
+[CONTRIBUTING.md](https://github.com/syntopica/.github/blob/main/CONTRIBUTING.md)
+and report bugs with sample data in
+[Issues](https://github.com/syntopica/orbit/issues). For security problems,
+follow the
+[security policy](https://github.com/syntopica/.github/blob/main/SECURITY.md)
+and use the
+[private report form](https://github.com/syntopica/orbit/security/advisories/new).
+
+## License
+
+[MIT](https://github.com/syntopica/orbit/blob/main/LICENSE)

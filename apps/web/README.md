@@ -1,8 +1,8 @@
 # @orbit/web
 
 The orbit browser app: Vite, React, TanStack Router, Tailwind. Built into
-`apps/server/dist/public` and served by the orbit server; see the repository
-README for running it.
+`apps/server/dist/public` and served by the orbit server. See the
+[development guide](../../docs/operations.md#development) to run it.
 
 ## Lighthouse check
 
