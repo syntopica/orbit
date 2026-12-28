@@ -1,5 +1,5 @@
-import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { Link } from '@tanstack/react-router'
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 
 import { formatClipsRun } from '../../formatters/formatClipsRun'
 import { formatDuration } from '../../formatters/formatDuration'

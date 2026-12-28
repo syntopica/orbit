@@ -1,5 +1,5 @@
-import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatSpan } from '../../formatters/formatSpan'
 import { formatSuccessRate } from '../../formatters/formatSuccessRate'
 import type { ExecutorListProps } from '../../types/ExecutorListProps'

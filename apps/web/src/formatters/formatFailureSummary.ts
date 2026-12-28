@@ -1,7 +1,7 @@
-import { formatCountedLabel } from './formatCountedLabel'
 import type { StackColumn } from '../types/StackColumn'
 import { formatBucketRange } from './formatBucketRange'
 import { formatCount } from './formatCount'
+import { formatCountedLabel } from './formatCountedLabel'
 import { formatCounts } from './formatCounts'
 
 export const formatFailureSummary = (column: StackColumn): string =>

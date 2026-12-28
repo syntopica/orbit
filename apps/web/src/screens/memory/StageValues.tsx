@@ -1,5 +1,5 @@
-import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatDuration } from '../../formatters/formatDuration'
 import { FLOW_LABELS } from '../../labels/flowLabels'
 import { METRIC_LABELS } from '../../labels/metricLabels'

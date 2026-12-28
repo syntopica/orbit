@@ -1,5 +1,5 @@
-import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { ATRIUM_LABELS } from '../../labels/atriumLabels'
 import type { SourceBarsProps } from '../../types/SourceBarsProps'
 

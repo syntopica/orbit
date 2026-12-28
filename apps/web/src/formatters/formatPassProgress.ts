@@ -1,5 +1,5 @@
-import { formatCountedLabel } from './formatCountedLabel'
 import type { AtriumPasses } from '@orbit/contract'
+import { formatCountedLabel } from './formatCountedLabel'
 
 import { formatCount } from './formatCount'
 import { formatDuration } from './formatDuration'

@@ -1,5 +1,5 @@
-import { formatCountedLabel } from '../formatters/formatCountedLabel'
 import type { SnapshotCore } from '@orbit/contract'
+import { formatCountedLabel } from '../formatters/formatCountedLabel'
 
 import { formatMetric } from '../formatters/formatMetric'
 import { METRIC_LABELS } from '../labels/metricLabels'

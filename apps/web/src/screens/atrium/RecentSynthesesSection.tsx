@@ -1,5 +1,5 @@
-import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { useAtriumSyntheses } from '../../hooks/useAtriumSyntheses'
 import { ATRIUM_LABELS } from '../../labels/atriumLabels'
 import { RecentSynthesesTable } from './RecentSynthesesTable'
