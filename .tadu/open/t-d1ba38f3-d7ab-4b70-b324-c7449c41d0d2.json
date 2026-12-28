@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-d1ba38f3-d7ab-4b70-b324-c7449c41d0d2",
+  "title": "Reject Atrium actions the routes do not support",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The schema accepts actions that no route handles.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-d3ba690b-7689-435d-bf80-3439652711df",
+  "title": "Remove the module-format warning from the Vite build",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The build prints a module-format warning.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

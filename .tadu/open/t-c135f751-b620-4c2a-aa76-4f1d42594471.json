@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-c135f751-b620-4c2a-aa76-4f1d42594471",
+  "title": "Handle --help and --version without starting work",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`--help` and `--version` exit 2, and `serve --help` and `pair --help` start the real command.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

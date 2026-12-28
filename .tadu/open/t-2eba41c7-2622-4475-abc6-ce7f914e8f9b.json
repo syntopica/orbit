@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-2eba41c7-2622-4475-abc6-ce7f914e8f9b",
+  "title": "Use singular nouns for a count of one in panel labels",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "Labels use the plural for one item.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}
