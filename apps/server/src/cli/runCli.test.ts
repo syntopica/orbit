@@ -27,4 +27,15 @@ describe('runCli', () => {
     expect(await runCli(['sessions', 'list'], io)).toBe(0)
     expect(out[0]).toContain('prefix')
   })
+
+  it('answers --help and --version without running the command', async () => {
+    for (const argv of [['--help'], ['serve', '--help'], ['pair', '-h']]) {
+      const { io, out } = collectIo({})
+      expect(await runCli(argv, io)).toBe(0)
+      expect(out[0]).toContain('usage: orbit')
+    }
+    const { io, out } = collectIo({})
+    expect(await runCli(['--version'], io)).toBe(0)
+    expect(out[0]).toMatch(/^\d+\.\d+\.\d+/)
+  })
 })
