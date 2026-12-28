@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process'
 import { chmod, copyFile, mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 import { assertPortFree } from './support/assertPortFree'
 import { E2E } from './support/paths'
@@ -194,14 +195,18 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
       .split('\n')
       .find((line) => /^[\w-]{43}$/.test(line)) ?? ''
   await writeFile(join(E2E.root, 'token'), token)
-  const server = spawn(process.execPath, [E2E.bundle, 'serve'], {
+  const preload = pathToFileURL(
+    join(import.meta.dirname, 'support', 'exitWithParent.mjs'),
+  ).href
+  const args = ['--import', preload, E2E.bundle, 'serve']
+  const server = spawn(process.execPath, args, {
     env: {
       PATH: process.env['PATH'] ?? '',
       HOME: process.env['HOME'] ?? '',
       SYNTOPICA_DATA: E2E.data,
     },
     detached: true,
-    stdio: 'ignore',
+    stdio: ['pipe', 'ignore', 'ignore'],
   })
   const stop = async (): Promise<void> => {
     if (server.pid !== undefined) process.kill(-server.pid, 'SIGTERM')

@@ -39,29 +39,15 @@ pnpm build
 
 ## Try the sample instance
 
-Orbit's
-[Playwright setup](https://github.com/syntopica/orbit/blob/main/e2e/globalSetup.ts)
-starts the built server with fake engines, a mock worker, two task lists and
-simulated macOS jobs. Use a disposable checkout. The setup **deletes and
-recreates `e2e/.tmp`** on each run. You do not need to run the test suite or
-supply service credentials.
+`pnpm sample` starts the built server with fake engines, a mock worker, two task
+lists and simulated macOS jobs, using the same
+[setup](https://github.com/syntopica/orbit/blob/main/e2e/globalSetup.ts) as the
+Playwright tests. Use a disposable checkout. The command **deletes and recreates
+`e2e/.tmp`** on each run. You do not need to run the test suite or supply
+service credentials.
 
 ```bash
-(
-  cd apps/server || exit 1
-  umask 077
-  node --input-type=module <<'JS'
-import { createJiti } from 'jiti'
-const load = createJiti(import.meta.url)
-const setup = load('../../e2e/globalSetup.ts').default
-const { E2E } = load('../../e2e/support/paths.ts')
-const stop = await setup()
-console.log('Open', E2E.baseURL)
-console.log('Use the token in e2e/.tmp/token')
-await new Promise(resolve => process.once('SIGINT', resolve))
-await stop()
-JS
-)
+pnpm sample
 ```
 
 ```text

@@ -9,12 +9,13 @@
     "build": "pnpm --filter @orbit/web build && pnpm --filter @orbit/server build",
     "e2e": "sh -c 'command -v heavy-suite >/dev/null 2>&1 && exec heavy-suite pnpm run e2e:run || exec pnpm run e2e:run'",
     "e2e:run": "pnpm build && playwright test --config e2e/playwright.config.ts",
+    "sample": "node e2e/sample.mjs",
     "changes": "pnpm --filter './apps/*' --filter './packages/*' exec baseline-changes",
     "test:affected": "pnpm --workspace-concurrency=1 --filter './apps/*' --filter './packages/*' run test:affected",
     "format:check": "prettier --check .",
     "secrets:check": "gitleaks detect --no-banner --redact",
     "gate": "sh -c 'command -v heavy-suite >/dev/null 2>&1 && exec heavy-suite pnpm run gate:run || exec pnpm run gate:run'",
-    "gate:run": "pnpm changes && pnpm -r --workspace-concurrency=1 run gate:pkg && pnpm format:check && pnpm secrets:check && pnpm e2e",
+    "gate:run": "node e2e/checkPort.mjs && pnpm changes && pnpm -r --workspace-concurrency=1 run gate:pkg && pnpm format:check && pnpm secrets:check && pnpm e2e",
     "ship": "pnpm dlx @syntopica/codeality ship"
   },
   "devDependencies": {
@@ -23,6 +24,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@playwright/test": "^1.66.0",
     "@syntopica/prettier-config": "^0.3.1",
+    "jiti": "^2.7.0",
     "lefthook": "^2.3.3",
     "prettier": "^3.10.2",
     "prettier-plugin-css-order": "^2.2.0",
