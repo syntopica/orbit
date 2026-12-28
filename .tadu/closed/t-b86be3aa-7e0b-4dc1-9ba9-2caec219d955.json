@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b86be3aa-7e0b-4dc1-9ba9-2caec219d955",
   "title": "Provide a supported command for the sample preview",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "feature",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "The README composes several steps to show the sample instance.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Provide a supported command for the sample preview",
+  "evidence": [
+    "317d96c: pnpm sample starts the sample instance and the README uses it. Checked in a fresh clone."
   ]
 }

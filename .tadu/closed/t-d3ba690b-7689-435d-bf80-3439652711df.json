@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d3ba690b-7689-435d-bf80-3439652711df",
   "title": "Remove the module-format warning from the Vite build",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -11,5 +11,10 @@
   "notes": [
     "The build prints a module-format warning.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Remove the module-format warning from the Vite build",
+  "evidence": [
+    "8408d6a: apps/web is declared as ES modules. pnpm build printed the configLoader warning on the previous head and prints none now."
   ]
 }

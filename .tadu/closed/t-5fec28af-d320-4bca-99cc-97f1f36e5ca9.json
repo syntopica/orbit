@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5fec28af-d320-4bca-99cc-97f1f36e5ca9",
   "title": "Stop the e2e server when the gate is interrupted",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "Seen on 2026-12-28: a push killed by a timeout left the e2e server (orbit.mjs serve on e2e/.tmp/instance) alive with ppid 1 on port 38790. The next two gates failed 17 minutes in with 'e2e port 38790 is already in use'.",
     "Smallest step: check the port at the start of the gate instead of at the end, and make the test server exit when its parent dies. Workaround: ORBIT_E2E_PORT."
+  ],
+  "closed": "2026-12-28",
+  "result": "Stop the e2e server when the gate is interrupted",
+  "evidence": [
+    "317d96c: the e2e server ends when its parent's pipe closes, and gate:run refuses a busy port first. Checked: SIGKILL of the parent freed the port; checkPort exits 1 while the port is taken."
   ]
 }
