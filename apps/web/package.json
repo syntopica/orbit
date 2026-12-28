@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.28.0",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node node_modules/@typescript/native/bin/tsc --noEmit && vite build",
