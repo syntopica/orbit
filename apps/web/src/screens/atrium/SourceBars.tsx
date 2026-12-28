@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
 import { ATRIUM_LABELS } from '../../labels/atriumLabels'
 import type { SourceBarsProps } from '../../types/SourceBarsProps'
@@ -10,7 +11,8 @@ export const SourceBars = ({ records }: SourceBarsProps) => (
   >
     <h2 className="text-lg font-semibold">{ATRIUM_LABELS.sources}</h2>
     <p className="text-muted text-sm">
-      {formatCount(records.total)} {ATRIUM_LABELS.records}
+      {formatCount(records.total)}{' '}
+      {formatCountedLabel(records.total, ATRIUM_LABELS.records)}
     </p>
     <ul className="space-y-2 text-sm">
       {records.bySource.map(({ source, count }) => (

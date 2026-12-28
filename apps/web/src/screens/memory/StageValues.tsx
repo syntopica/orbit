@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
 import { formatDuration } from '../../formatters/formatDuration'
 import { FLOW_LABELS } from '../../labels/flowLabels'
@@ -21,7 +22,8 @@ export const StageValues = ({ stage, now }: StagePartProps) => (
       <ul aria-label={FLOW_LABELS.pending} className="space-y-1 text-sm">
         {stage.pending.map((p) => (
           <li key={p.key}>
-            {formatCount(p.count)} {PENDING_LABELS[p.key]}
+            {formatCount(p.count)}{' '}
+            {formatCountedLabel(p.count, PENDING_LABELS[p.key])}
             {p.oldestAt === null
               ? ''
               : `, ${FLOW_LABELS.oldest} ${formatDuration(now - p.oldestAt)}`}

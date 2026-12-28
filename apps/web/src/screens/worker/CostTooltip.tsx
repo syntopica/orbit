@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatUsd } from '../../formatters/formatUsd'
 import type { CostTooltipProps } from '../../types/CostTooltipProps'
 
@@ -12,7 +13,8 @@ export const CostTooltip = ({ column }: CostTooltipProps) => (
       </p>
     ))}
     <p>
-      {column.attempts} attempts · {formatUsd(column.total)}
+      {column.attempts} {formatCountedLabel(column.attempts, 'attempts')} ·{' '}
+      {formatUsd(column.total)}
     </p>
   </div>
 )

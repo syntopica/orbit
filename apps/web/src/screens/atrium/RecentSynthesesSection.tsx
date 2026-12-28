@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
 import { useAtriumSyntheses } from '../../hooks/useAtriumSyntheses'
 import { ATRIUM_LABELS } from '../../labels/atriumLabels'
@@ -23,7 +24,8 @@ export const RecentSynthesesSection = () => {
       {query.data === undefined ? null : (
         <>
           <p className="text-muted text-xs">
-            {formatCount(query.data.records)} {ATRIUM_LABELS.registry}
+            {formatCount(query.data.records)}{' '}
+            {formatCountedLabel(query.data.records, ATRIUM_LABELS.registry)}
           </p>
           <TokensPerDayChart daily={query.data.daily} />
           <RecentSynthesesTable view={query.data} />

@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../formatters/formatCountedLabel'
 import type { SnapshotCore } from '@orbit/contract'
 
 import { formatMetric } from '../formatters/formatMetric'
@@ -9,5 +10,5 @@ export const selectHeadline = (core: SnapshotCore): string | null => {
   const metric = core.metrics.find((m) => m.key === key)
   return metric === undefined
     ? null
-    : `${formatMetric(metric.key, metric.value)} ${METRIC_LABELS[metric.key]}`
+    : `${formatMetric(metric.key, metric.value)} ${formatCountedLabel(metric.value, METRIC_LABELS[metric.key])}`
 }

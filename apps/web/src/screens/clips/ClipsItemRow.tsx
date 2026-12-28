@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { Link } from '@tanstack/react-router'
 
 import { formatClipsRun } from '../../formatters/formatClipsRun'
@@ -30,7 +31,7 @@ export const ClipsItemRow = ({ item, now }: ClipsItemRowProps) => (
         : formatDuration(now - item.capturedAt)}
     </span>
     <span className="tabular-nums">
-      {item.attempts} {CLIPS_LABELS.attempts}
+      {item.attempts} {formatCountedLabel(item.attempts, CLIPS_LABELS.attempts)}
     </span>
     {item.lastRun === null ? null : (
       <span className="tabular-nums">

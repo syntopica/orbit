@@ -1,3 +1,4 @@
+import { formatCountedLabel } from './formatCountedLabel'
 import type { AtriumPasses } from '@orbit/contract'
 
 import { formatCount } from './formatCount'
@@ -14,7 +15,7 @@ export const formatPassProgress = (passes: AtriumPasses): string | null => {
   ]
   if (progress !== null)
     parts.push(
-      `${formatCount(progress.finished)} of ${formatCount(progress.conversations)} conversations`,
+      `${formatCount(progress.finished)} of ${formatCount(progress.conversations)} ${formatCountedLabel(progress.conversations, 'conversations')}`,
       `${formatCount(progress.synthesized)} synthesized`,
       `${formatCount(progress.failed)} failed`,
     )

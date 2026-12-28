@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
 import { formatSpan } from '../../formatters/formatSpan'
 import { formatSuccessRate } from '../../formatters/formatSuccessRate'
@@ -19,7 +20,8 @@ export const ExecutorRows = ({ rows, now }: ExecutorListProps) => (
           )}
         </div>
         <p className="text-muted text-xs tabular-nums">
-          {formatCount(row.attempts)} attempts ·{' '}
+          {formatCount(row.attempts)}{' '}
+          {formatCountedLabel(row.attempts, 'attempts')} ·{' '}
           {formatSuccessRate(row.succeeded, row.attempts)} succeeded ·{' '}
           {row.meanScore === null ? '—' : row.meanScore.toFixed(2)} score
           {row.lowSample ? ' (n < 20)' : ''} · {formatCount(row.judged)} judged

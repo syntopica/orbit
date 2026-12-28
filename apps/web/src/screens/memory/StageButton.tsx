@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { formatCount } from '../../formatters/formatCount'
 import { formatStageName } from '../../formatters/formatStageName'
 import { FLOW_STAGE_LABELS } from '../../labels/flowStageLabels'
@@ -28,7 +29,11 @@ export const StageButton = ({
     <StateBadge state={stage.state} />{' '}
     {stage.backlog === null ? null : (
       <span className="text-muted text-xs tabular-nums">
-        {formatCount(stage.backlog.value)} {METRIC_LABELS[stage.backlog.key]}
+        {formatCount(stage.backlog.value)}{' '}
+        {formatCountedLabel(
+          stage.backlog.value,
+          METRIC_LABELS[stage.backlog.key],
+        )}
       </span>
     )}
   </button>

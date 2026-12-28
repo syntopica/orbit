@@ -1,3 +1,4 @@
+import { formatCountedLabel } from '../../formatters/formatCountedLabel'
 import { jobSummaryItems } from '../../selectors/jobSummaryItems'
 import type { JobHeaderProps } from '../../types/JobHeaderProps'
 import { LabelledValueList } from './LabelledValueList'
@@ -14,7 +15,8 @@ export const JobHeader = ({ job }: JobHeaderProps) => (
     </p>
     <p className="text-muted text-sm">
       Created {new Date(job.createdAt).toLocaleString()} · Updated{' '}
-      {new Date(job.updatedAt).toLocaleString()} · {job.attempts} attempts
+      {new Date(job.updatedAt).toLocaleString()} · {job.attempts}{' '}
+      {formatCountedLabel(job.attempts, 'attempts')}
     </p>
     {job.lastError ? (
       <p className="text-warn font-mono text-sm">{job.lastError}</p>
