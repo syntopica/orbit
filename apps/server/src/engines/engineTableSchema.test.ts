@@ -1,5 +1,18 @@
 import { engineTableSchema } from './engineTableSchema'
 
+describe('engineTableSchema atrium', () => {
+  it('rejects actions, which no route runs', () => {
+    const atrium = {
+      command: 'bin/atrium',
+      subcommands: [['status']],
+      actions: { sync: { args: ['sync'], label: 'Sync' } },
+    }
+    expect(() => engineTableSchema.parse({ atrium })).toThrow(
+      'brain and clips only',
+    )
+  })
+})
+
 describe('engineTableSchema', () => {
   it('accepts the page id placeholder as a whole argument', () => {
     const table = {
